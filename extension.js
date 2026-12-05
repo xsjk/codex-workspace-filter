@@ -26,8 +26,8 @@ const WORKSPACE_ROOT_HELPER_PATTERN = /function ([A-Za-z_$][\w$]*)\(\)\{return [
 const PATCHES = [
     {
         name: "App Server Manager recent threads",
-        pattern: /(async function [A-Za-z_$][\w$]*\([^{}]+\{originators:[^{}]+\}\)\{)(let [A-Za-z_$][\w$]*=await [A-Za-z_$][\w$]*\(\{[^{}]+useStateDbOnly:!0)(?=\},[A-Za-z_$][\w$]*\?\{priority:"background",source:"recent_threads"\}:\{source:"recent_threads"\}\))/,
-        replace: (helperName, _match, method, request) => `${method}const workspaceRoots=${helperName}();${request},...(workspaceRoots.length>0?{cwd:workspaceRoots}:{})`,
+        pattern: /(let [A-Za-z_$][\w$]*=async\([^()]+\)=>\{)(let [A-Za-z_$][\w$]*=await [A-Za-z_$][\w$]*\(\{[^{}]+useStateDbOnly:!0)(?=\},[A-Za-z_$][\w$]*\?\{priority:"background",source:"recent_threads"\}:\{source:"recent_threads"\}\))/,
+        replace: (helperName, _match, page, request) => `${page}const workspaceRoots=${helperName}();${request},...(workspaceRoots.length>0?{cwd:workspaceRoots}:{})`,
     },
     {
         name: "native ChatSession provider thread/list",
